@@ -34,6 +34,10 @@ button:disabled{opacity:.4}
 .codebox .tag{color:rgba(255,255,255,.85)}
 .code{font-size:44px;letter-spacing:10px;font-weight:900;padding-left:10px}
 .chip{display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border-radius:30px;padding:6px 14px 6px 6px;margin:3px;font-weight:600}
+.pn{display:inline-block;color:#fff;border-radius:20px;padding:1px 10px;font-weight:700;line-height:1.55}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;opacity:.95;margin-top:2px}
+button .ar{font-size:.92em;font-weight:600}
+.gm i.ari{font-style:normal;direction:rtl;unicode-bidi:isolate}
 .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:13px;display:grid;place-items:center}
 .char{font-size:28px;font-weight:800;text-align:center;margin:6px 0}
 .series{text-align:center;color:var(--mute);margin-bottom:10px}
@@ -73,6 +77,16 @@ canvas{width:100%;aspect-ratio:4/3;background:#fff;border-radius:14px;border:2px
 <script>
 const WORDS=["Solo Leveling","Tower of God","Lookism","Noblesse","True Beauty","Eleceed","The God of High School","Omniscient Reader","Mount Hua Sect","Trash of the Count’s Family","Sung Jinwoo","Kim Dokja","Baam","Chung Myung","Cale Henituse","Daniel Park","Cha Hae-In","Yoo Joonghyuk","Cheese in the Trap","Hell Gate"];
 const LIM={gi:[3,8],gd:[2,8],gb:[2,10],gw:[2,6],emoji:[2,10],sum:[2,10],fact:[2,10],eyes:[2,10],zoom:[2,10],gl:[3,8],gsec:[2,8]};
+const TA={"a stepmothers märchen": "حكاية زوجة الأب", "after school lessons for unripe apples": "دروس ما بعد المدرسة للتفاحات غير الناضجة", "an uncomfortable truth": "حقيقة مزعجة", "as the heart leads": "كما يقود القلب", "bastard": "باستارد", "beware the villainess!": "احذروا من الشريرة!", "cheese in the trap": "جبنة في الفخ", "debut or die!": "ظهور أو موت!", "dreaming freedom": "أحلم بالحرية", "eleceed": "إليسيد", "embarrassing game": "لعبة محرجة", "eternally regressing knight": "الفارس الذي يرتد إلى الأبد", "everyone loves her": "الجميع يحبها", "for your murder": "من أجل قتلك", "how to survive as a maid in a horror game": "كيف تنجين كخادمة في لعبة رعب", "how to turn you around": "كيف أجعلك تلتفت إليّ", "how to win my husband over": "كيف أكسب زوجي", "i became the tyrants chambermaid": "أصبحت وصيفة الطاغية", "i tamed my ex-husbands mad dog": "روّضتُ كلب زوجي السابق المسعور", "insos law": "قانون إنسو", "introverted us": "نحن الانطوائيون", "isnt being a wicked woman much better": "أليس أفضل بكثير أن أكون امرأة شريرة", "just twilight": "مجرد غسق", "kill the villainess": "اقتلوا الشريرة", "killer peter": "القاتل بيتر", "legend of the northern blade": "أسطورة النصل الشمالي", "lookism": "لوكيزم", "marry my husband": "تزوجي زوجي", "may i ask for one final thing": "هل لي أن أطلب شيئًا أخيرًا", "miss not-so sidekick": "الآنسة ليست مجرد مساعدة", "miyeon": "ميون", "mothers contract marriage": "زواج الأم التعاقدي", "my bias gets on the last train": "معبودي يركب القطار الأخير", "my daughter is a zombie": "ابنتي زومبي", "my husband who hates me has lost his memories": "زوجي الذي يكرهني فقد ذاكرته", "my in-laws are obsessed with me": "أهل زوجي مهووسون بي", "myst, might, mayhem": "ضباب وقوة وفوضى", "night of shadows": "ليلة الظلال", "no home": "بلا بيت", "omniscient readers viewpoint": "وجهة نظر القارئ العليم", "operation true love": "عملية الحب الحقيقي", "our secret alliance": "تحالفنا السري", "phantom whispers": "همسات الأشباح", "press play, sami": "اضغطي تشغيل يا سامي", "return of the mount hua sect": "عودة طائفة جبل هوا", "revelation of youth": "كشف الشباب", "roxana": "روكسانا", "rules for dating trash": "قواعد مواعدة الأوغاد", "sss-class revival hunter": "صياد الإحياء من الفئة SSS", "seasons of blossom": "مواسم الأزهار", "secret lady": "السيدة السرية", "see you in my 19th life": "أراك في حياتي التاسعة عشرة", "selfish romance": "رومانسية أنانية", "serena": "سيرينا", "shes hopeless": "إنها ميؤوس منها", "solo leveling": "سولو ليفلينج", "special civil servant": "موظف حكومي خاص", "star-embracing swordmaster": "سيد السيف محتضن النجوم", "surviving romance": "النجاة من الرومانسية", "sweet home": "سويت هوم", "tears on a withered flower": "دموع على زهرة ذابلة", "the classmate": "زميل الصف", "the counts secret maid": "خادمة الكونت السرية", "the devil raises a lady": "الشيطان يربّي سيدة", "the evil ring": "الخاتم الشرير", "the first night with the duke": "الليلة الأولى مع الدوق", "the forgotten field": "الحقل المنسي", "the greatest estate developer": "أعظم مطوّر عقاري", "the guy upstairs": "الشاب في الطابق العلوي", "the horizon": "الأفق", "the infinite mage": "الساحر اللامحدود", "the law of immutability": "قانون الثبات", "the prize of youth": "جائزة الشباب", "the spark in your eyes": "الشرارة في عينيك", "the villainess flips the script!": "الشريرة تقلب السيناريو!", "the villainess is a marionette": "الشريرة دمية متحركة", "transference": "تحويل المشاعر", "trapped in our house with the male leads": "محاصرة في منزلنا مع أبطال الرواية", "unholy blood": "دم غير مقدس", "villains are destined to die": "الأشرار محكوم عليهم بالموت", "welcome to rose mansion": "مرحبًا بكم في قصر الورود", "whale star": "نجمة الحوت", "what i decided to die for": "ما قررت أن أموت من أجله", "what a bountiful harvest, demon lord!": "يا له من حصاد وفير يا سيد الشياطين!", "who made me a princess": "من جعلني أميرة", "wind breaker": "ويند بريكر", "your eternal lies": "أكاذيبك الأبدية", "your smile is a trap": "ابتسامتك فخ", "a ghostly song": "أغنية شبحية", "absolute dominion": "السيطرة المطلقة", "absolute regression": "الارتداد المطلق", "all for my dearest juliet": "كل شيء من أجل جولييت العزيزة", "dawn of vengeance": "فجر الانتقام", "fog land": "أرض الضباب", "gsgw": "GSGW", "hand jumper": "هاند جامبر", "high class": "الطبقة الراقية", "how to get my husband on my side": "كيف أجعل زوجي في صفي", "how to get on the main characters flower path": "كيف أسير على درب الزهور مع البطل", "i shall master this family": "سأسيطر على هذه العائلة", "illusion hunter from another world": "صائد الأوهام من عالم آخر", "imperfect cinderella story": "قصة سندريلا غير المثالية", "im not that kind of talent": "لستُ من هذا النوع من الموهوبين", "on the way to meet mom": "في الطريق للقاء أمي", "return of the blossoming blade": "عودة النصل المزهر", "teenage mercenary": "المرتزق المراهق", "the beginning after the end": "البداية بعد النهاية", "the perks of being a villainess": "مزايا أن تكوني شريرة", "the return of the crazy demon": "عودة الشيطان المجنون", "the s classes that i raised": "طلاب الفئة S الذين ربّيتهم", "trapped": "محاصَرون", "trash of the counts family": "قمامة عائلة الكونت", "villians are destined to die": "الأشرار محكوم عليهم بالموت", "a stepmother märchen": "حكاية زوجة الأب", "tower of god": "برج الإله"};
+const SAR={"a stepmothers märchen": "تستيقظ امرأة كزوجة أب في عالم من الحكايات الخيالية وتحاول منح أبنائها بالتبني نهاية أسعد.", "after school lessons for unripe apples": "يقترب طالب ومعلم أكبر منه سنًا من بعضهما عبر دروس خاصة بعد انتهاء الدوام المدرسي.", "an uncomfortable truth": "تنكشف الأسرار المخفية واحدًا تلو الآخر، ولم يعد بالإمكان تجاهل حقيقة مؤلمة.", "as the heart leads": "ينجذب شخصان نحو بعضهما بدافع مشاعر لا يستطيع أي منهما التحكم بها.", "bastard": "مراهق هادئ يقع في قبضة والده القاتل المتسلسل ويحاول حماية من حوله.", "beware the villainess!": "تستيقظ فتاة كشريرة وتسحر كل من حولها لتتجنب نهايتها المحتومة.", "cheese in the trap": "طالبة جامعية تتورط مع زميل أكبر ساحر قد تخفي ابتسامته اللطيفة شيئًا أظلم.", "debut or die!": "رجل يُلقى به في برنامج بقاء للمغنين ويجب أن يظهر كنجم أو يموت.", "dreaming freedom": "شابة تكافح لتتحرر من الحياة التي رسمها لها الآخرون.", "eleceed": "مراهق طيب ذو سرعة خارقة يلتقي بقط هو في الحقيقة كائن مستيقظ قوي، فيصبح تلميذه.", "embarrassing game": "لعبة مرحة بين شخصين تتحول إلى شيء أكثر إحراجًا بكثير مما خُطط له.", "eternally regressing knight": "فارس يموت مرارًا ويعود بالزمن في كل مرة ليكسر الحلقة وينقذ عالمه.", "everyone loves her": "فتاة يحبها الجميع تكتشف أن الشعبية لها ثمن.", "for your murder": "إثارة مظلمة يُخطَّط فيها لجريمة قتل ويبدو أن لكل شخص دافعًا.", "how to survive as a maid in a horror game": "تستيقظ امرأة كخادمة داخل لعبة رعب مليئة برجال خطرين ويجب أن تنجو.", "how to turn you around": "فتاة تفعل المستحيل لتجعل من أدار لها ظهره ينظر إليها مجددًا.", "how to win my husband over": "امرأة في رواية تقرر كسب قلب زوجها البارد الذي يتجاهلها.", "i became the tyrants chambermaid": "فتاة تصبح خادمة لطاغية قاسٍ وعليها أن تنجو من نوبات غضبه.", "i tamed my ex-husbands mad dog": "امرأة تحصل على فرصة ثانية وتقرر ترويض الرجل الخطير الذي خدم زوجها السابق.", "insos law": "شابة تعيش وفق قواعدها الخاصة في عالم يظن أنه أعلم منها.", "introverted us": "شخصان خجولان ينفتحان لبعضهما ببطء.", "isnt being a wicked woman much better": "فتاة في رواية تقرر أن تكون المرأة الشريرة أفضل من أن تكون البطلة الضعيفة.", "just twilight": "يلتقي شخصان من جديد عند حافة النهار حيث تعود المشاعر القديمة.", "kill the villainess": "فتاة تستيقظ داخل رواية وعليها التعامل مع الشريرة قبل أن يدركها مصيرها.", "killer peter": "قاتل محترف متقاعد يريد حياة هادئة، لكن ماضيه يلاحقه.", "legend of the northern blade": "بعد إبادة عشيرته، يتدرب سيّاف شاب في الشمال المتجمد لينتقم.", "lookism": "مراهق يتعرض للتنمر يستيقظ في جسد ثانٍ وسيم ويعيش حياتين في آن واحد.", "marry my husband": "امرأة خانها المقربون تستيقظ قبل عشر سنوات وتنتقم بتسليم زوجها لصديقتها المقربة.", "may i ask for one final thing": "قبل نهايتها المأساوية، تطلب امرأة طلبًا أخيرًا يغيّر كل شيء.", "miss not-so sidekick": "فتاة كان يُفترض أن تكون شخصية ثانوية ترفض البقاء في الخلفية.", "miyeon": "حياة امرأة الهادئة تخفي ماضيًا لا يريد أن يبقى مدفونًا.", "mothers contract marriage": "أم توافق على زواج تعاقدي من أجل طفلها.", "my bias gets on the last train": "معجبة تجد نفسها في القطار الأخير مع معبودها المفضل ويتغير كل شيء.", "my daughter is a zombie": "أب يربي ابنته التي تحولت إلى زومبي ويخفيها عن العالم.", "my husband who hates me has lost his memories": "زوج كان يكره زوجته يفقد ذاكرته ويبدأ بمعاملتها بلطف.", "my in-laws are obsessed with me": "امرأة تُصدم حين تجد أن عائلة زوجها كلها تعشقها.", "myst, might, mayhem": "فتاة في عالم سحري تتعثر من مغامرة فوضوية إلى أخرى.", "night of shadows": "كائنات مظلمة تتحرك بعد غروب الشمس، ومجموعة صغيرة يجب أن تنجو حتى الفجر.", "no home": "طلاب بلا مأوى يشكّلون عائلة غير متوقعة تحت سقف واحد.", "omniscient readers viewpoint": "الشخص الوحيد الذي أنهى قراءة رواية ويب يراها تتحول إلى حقيقة ويستخدم معرفته للنجاة من نهاية العالم.", "operation true love": "فتاة تطلق خطة للفوز بقلب من تحب، مليئة بالحيل والمواقف المحرجة.", "our secret alliance": "شخصان يعقدان اتفاقًا سريًا لا يستطيع أي منهما الانسحاب منه بسهولة.", "phantom whispers": "أصوات غريبة وأسرار شبحية تطارد من يصغي إليها أكثر من اللازم.", "press play, sami": "فتاة تحصل على فرصة لتضغط تشغيل فصل جديد من حياتها.", "return of the mount hua sect": "سيّاف أسطوري مات قبل مئة عام يستيقظ في جسد طفل ويسعى لإعادة إحياء طائفته المنهارة.", "revelation of youth": "مراهقون يواجهون الحب والصداقة والأسرار أثناء نضوجهم.", "roxana": "امرأة ذات ماضٍ غامض تنجرّ إلى عالم من الأسرار والسلطة.", "rules for dating trash": "فتاة تضع قواعد صارمة لمواعدة شاب لا قيمة له، ثم تظل تخالفها.", "sss-class revival hunter": "صياد ضعيف يكتسب قوة تحييه، وبعد كل عودة يصبح أقوى.", "seasons of blossom": "مجموعة من الفتيات تكبر معًا عبر الصداقة والتنافس والأوقات الصعبة.", "secret lady": "نبيلة تخفي هويتها الحقيقية بينما يراقب المجتمع كل حركة منها.", "see you in my 19th life": "امرأة تتذكر كل حيواتها السابقة تلتقي برجل ظل يبحث عنها في كل واحدة منها.", "selfish romance": "شخصان أنانيان يقعان في حب بعضهما ولا يريد أي منهما أن يخسر.", "serena": "امرأة تُدعى سيرينا عالقة بين الحب وماضٍ خطير.", "shes hopeless": "فتاة ميؤوس منها تتعثر في الحب بينما يشاهد أصدقاؤها بذهول.", "solo leveling": "أضعف صياد في العالم ينجو بالكاد من زنزانة قاتلة، ثم يحصل على نظام يتيح له الارتقاء بمفرده.", "special civil servant": "مكتب حكومي يتعامل مع قضايا خارقة للطبيعة ويوظّف موظفًا جديدًا غير عادي.", "star-embracing swordmaster": "فتى فقد كل شيء يحصل على قوة نجمية غامضة ويتدرب ليصبح سيد سيف.", "surviving romance": "امرأة يجب أن تنجو داخل قصة رومانسية قد ينتهي كل مسار فيها نهاية سيئة.", "sweet home": "يتحول الناس إلى وحوش، ويقاتل سكان مبنى سكني من أجل البقاء.", "tears on a withered flower": "قصة حب مأساوية عن امرأة والرجل الذي لا تستطيع إنقاذه.", "the classmate": "لطف غير متوقع من زميل صف يغيّر عامًا دراسيًا موحشًا.", "the counts secret maid": "خادمة تخفي سرًا أثناء خدمتها لكونت غامض.", "the devil raises a lady": "شيطان يجد نفسه يربّي فتاة صغيرة لتصبح سيدة راقية.", "the evil ring": "خاتم ملعون يمنح القوة والخطر لمن يرتديه.", "the first night with the duke": "امرأة تقضي ليلة أولى مفاجئة مع دوق قوي.", "the forgotten field": "حقل هادئ يحتفظ بذكريات يريد أحدهم أن تبقى منسية.", "the greatest estate developer": "رجل يحب البناء ينتقل إلى رواية كوريث لإقليم فقير ويستخدم معرفته الحديثة في البناء ليحوّله إلى الأفضل.", "the guy upstairs": "حياة فتاة تتغير حين تتعرف على الجار الغامض الذي يسكن فوقها.", "the horizon": "طفلان يسافران عبر عالم مدمَّر بحثًا عن مكان آمن.", "the infinite mage": "فتى يملك إمكانات سحرية هائلة ينمو ليصبح ساحرًا لا حدود لقوته.", "the law of immutability": "عالم تحكمه قواعد لا تُكسر يهتز حين يبدأ أحدهم بتحديها.", "the prize of youth": "شباب يطاردون أحلامهم ويتعلمون ما يكلفه الفوز حقًا.", "the spark in your eyes": "فتاة ذات نظرة لامعة تلفت انتباه نبيل غامض.", "the villainess flips the script!": "شريرة تعرف كيف تسير الرواية تقرر أن تعيد كتابة قصتها بنفسها.", "the villainess is a marionette": "شريرة تجرّها خيوط خفية تكافح لتقطعها وتتحرر.", "transference": "يرتبط شخصان بطريقة غريبة، وما يشعر به أحدهما يشعر به الآخر.", "trapped in our house with the male leads": "امرأة عالقة تعيش في المنزل نفسه مع جميع أبطال الرواية الذكور.", "unholy blood": "فتاة تحمل سرًّا دمويًا مظلمًا يطاردها من يخافون مما هي عليه.", "villains are destined to die": "فتاة تقمّصت شخصية شريرة تحاول بكل الطرق تجنّب نهايتها السيئة وهي محاطة برجال خطرين.", "welcome to rose mansion": "قادم جديد إلى قصر فخم يكتشف ببطء ما يخفيه سكانه.", "whale star": "قصة عن حورية بحر والأشخاص الذين ينجذبون إلى أسرارها العميقة كالمحيط.", "what i decided to die for": "شخصية تنظر إلى الوراء إلى الشيء الوحيد الذي اختارت أن تبذل حياتها من أجله.", "what a bountiful harvest, demon lord!": "سيد شياطين ينتهي به الأمر بزراعة مزرعة بدلًا من غزو العالم.", "who made me a princess": "تستيقظ فتاة في رواية كأميرة رضيعة والدها البارد مقدَّر له أن يقتلها، فتحاول كسب حبه.", "wind breaker": "فتى يحب ركوب الدراجات ينضم إلى فريق من راكبي الدراجات في مدرسته.", "your eternal lies": "قصة حب مبنية على أكاذيب لا يستطيع أي طرف التوقف عن قولها.", "your smile is a trap": "فتاة تقع في حب فتى تخفي ابتسامته أكثر مما تُظهر."};
+const GAR={"gi": ["المحتال", "لاعب واحد لا يعرف الشخصية. تحدثوا على المكالمة ثم صوّتوا لكشفه."], "gd": ["ارسم وخمّن", "ارسموا بالتناوب عناوين وشخصيات المانهوا بينما يخمّن الآخرون بصوت عالٍ."], "gb": ["من هذه الشخصية؟", "صورة ضبابية تتضح ببطء. اختر الاسم الصحيح قبل الجميع."], "gw": ["خمّن من", "اختر شخصية سرية، ثم اقلب الوجوه لتجد شخصية كل صديق."], "emoji": ["تخمين الإيموجي", "خمّن المانهوا من سلسلة إيموجي."], "sum": ["تخمين الملخص", "خمّن المانهوا من ملخص قصير."], "fact": ["أي شخصية؟", "اقرأ معلومة عن شخصية غامضة واختر من هي."], "eyes": ["خمّن من العيون", "سمِّ الشخصية من عينيها فقط."], "zoom": ["تخمين التقريب", "غلاف مقرَّب يبتعد ببطء. خمّن من أي مانهوا هو."], "gl": ["من الكاذب؟", "الجميع يجيب عن سؤال، لكن لاعبًا واحدًا حصل على سؤال مختلف. اكشف الكاذب."], "gsec": ["المانهوا السرية", "ترى أغلفة المانهوا للجميع إلا غلافك. اطرح الأسئلة لتعرف غلافك."]};
+const LQA=[["من هي أقوى شخصية في المانهوا؟", "من هي أضعف شخصية في المانهوا؟"], ["أي مانهوا لها أفضل رسم؟", "أي مانهوا لها أسوأ رسم؟"], ["أي شخصية تريدها صديقًا مقربًا؟", "أي شخصية لن ترغب أبدًا بصداقتها؟"], ["من هو الشرير الأكثر سحرًا؟", "من هو الشرير الأكثر إزعاجًا؟"], ["أي ثنائي في المانهوا هو الألطف؟", "أي ثنائي في المانهوا هو الأكثر سُمّية؟"], ["أي نهاية مانهوا كانت الأكثر إرضاءً؟", "أي نهاية مانهوا كانت الأكثر خيبة؟"], ["أي مانهوا تنصح بها المبتدئ؟", "أي مانهوا تنصح المبتدئ بتجنبها؟"], ["أي شخصية لديها أفضل قوة؟", "أي شخصية لديها أسوأ قوة؟"], ["أي مانهوا أبكتك أكثر؟", "أي مانهوا أضحكتك أكثر؟"], ["أي شخصية هي الأكثر مبالغة في تقديرها؟", "أي شخصية هي الأقل تقديرًا؟"]];
+const nk=t=>String(t).toLowerCase().replace(/[’'`]/g,"").replace(/\s+/g," ").trim();
+const ar=t=>t?`<span class="ar" dir="rtl" lang="ar">${esc(t)}</span>`:"";
+const tl=t=>esc(t)+ar(TA[nk(t)]);
+const tp=t=>t+(TA[nk(t)]?" / "+TA[nk(t)]:"");
+const qd=(m,t)=>(m==="fact"||m==="eyes")?esc(t):tl(t);
+const lq=(i,k)=>esc(LQ[i][k])+ar(LQA[i][k]);
 const GQ=["emoji","sum","fact","eyes","zoom"];
 const GAMES=[
 ["gi","🕵️","Imposter","One player doesn’t know the character. Talk it out on the call, then vote to find them."],
@@ -97,7 +111,10 @@ let db=null,code="",me={id:"",name:""},room=null,players=[],strokes=[],guesses=[
 function rid(){try{let v=localStorage.getItem("ht-id");if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem("ht-id",v)}return v}catch(e){return Math.random().toString(36).slice(2,10)}}
 me.id=rid();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nm=id=>{const p=players.find(x=>x.id===id);return p?esc(p.name):"?"};
+const PCOL=["#e11d48","#ea580c","#ca8a04","#16a34a","#0d9488","#2563eb","#7c3aed","#db2777","#0891b2","#65a30d"];
+const pcol=p=>PCOL[(p&&p.ci>=0?p.ci:[...String(p&&p.id||"")].reduce((a,c)=>a+c.charCodeAt(0),0))%PCOL.length];
+const pc=p=>`<span class="pn" style="background:${pcol(p)}">${esc(p.name)}</span>`;
+const nm=id=>{const p=players.find(x=>x.id===id);return p?pc(p):"?"};
 const shuf=a=>[...a].sort(()=>Math.random()-.5);
 const refR=()=>db.doc("rooms/"+code),refP=()=>db.doc("rooms/"+code+"/players/"+me.id);
 
@@ -117,6 +134,7 @@ async function start(create){
   if(!db){setErr("Not connected yet, try again in a moment");return}
   me.name=n;
   try{
+    let ci=0;
     if(create){
       code=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join("");
       await refR().set({host:me.id,phase:"lobby",ds:0,ir:0});
@@ -126,8 +144,10 @@ async function start(create){
       if(!s.exists){setErr("No room with that code");return}
       const ps=await db.collection("rooms/"+code+"/players").get();
       if(ps.docs.length>=10&&!ps.docs.some(d=>d.id===me.id)){setErr("This room is full (10 players max)");return}
+      const used=new Set(ps.docs.filter(d=>d.id!==me.id).map(d=>d.data().ci));
+      ci=[...Array(PCOL.length).keys()].find(i=>!used.has(i));if(ci===undefined)ci=ps.docs.length%PCOL.length;
     }
-    await refP().set({name:n,pts:0,gs:-1});
+    await refP().set({name:n,pts:0,gs:-1,ci});
     refR().onSnapshot(s=>{room=s.data();renderRoom()});
     db.collection("rooms/"+code+"/players").onSnapshot(s=>{players=s.docs.map(d=>({id:d.id,...d.data()}));renderRoom()});
     db.collection("rooms/"+code+"/strokes").onSnapshot(s=>{strokes=s.docs.map(d=>d.data());redraw()});
@@ -151,19 +171,19 @@ function renderRoom(){
     const amI=room.imp===me.id;
     const [cn,cs]=CHARS[room.ch].split("|");
     const sc=impScores();
-    const sb=`<div class="card"><h2>Scores</h2>${[...players].sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0)).map(p=>`<div class="row"><span>${esc(p.name)}${p.id===me.id?" (you)":""}</span><b>${sc[p.id]||0}</b></div>`).join("")}</div>`;
+    const sb=`<div class="card"><h2>Scores</h2>${[...players].sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0)).map(p=>`<div class="row"><span>${pc(p)}${p.id===me.id?" (you)":""}</span><b>${sc[p.id]||0}</b></div>`).join("")}</div>`;
     if(ph==="i-done"){
       h+=`<div class="card"><h2>Game over! 🎉</h2></div>`+sb+(host?`<button id="lb">Back to lobby</button>`:"");
     }else{
       const rl=`Round ${room.irn||1} of ${room.irt||1}`;
-      const vc=`<div class="card"><h2>Who voted for who</h2>${players.map(p=>`<div class="row"><span>${esc(p.name)}</span><b>${p.vr===room.ir&&p.vote?"➜ "+nm(p.vote):"no vote"}</b></div>`).join("")}</div>`;
-      if(ph!=="i-result")h+=`<div class="card"><div class="tag" style="text-align:center">${rl}</div><div class="tag" style="text-align:center">${amI?"Your role":"The secret character is"}</div><div class="char">${amI?"🕵️ IMPOSTER":esc(cn)}</div><div class="series">${amI?"Your hint word: <b>"+esc(IMGS[room.ch].h)+"</b>. Blend in!":esc(cs)}</div></div>`;
+      const vc=`<div class="card"><h2>Who voted for who</h2>${players.map(p=>`<div class="row"><span>${pc(p)}</span><b>${p.vr===room.ir&&p.vote?"➜ "+nm(p.vote):"no vote"}</b></div>`).join("")}</div>`;
+      if(ph!=="i-result")h+=`<div class="card"><div class="tag" style="text-align:center">${rl}</div><div class="tag" style="text-align:center">${amI?"Your role":"The secret character is"}</div><div class="char">${amI?"🕵️ IMPOSTER":esc(cn)}</div><div class="series">${amI?"Your hint word: <b>"+esc(IMGS[room.ch].h)+"</b>. Blend in!":tl(cs)}</div></div>`;
       if(ph==="i-hint"){
         const need=Math.ceil(players.length/2),rdy=players.filter(p=>p.rv===room.ir).length,m2=players.find(p=>p.id===me.id),isR=m2&&m2.rv===room.ir;
         h+=`<div class="card"><p class="sub" style="margin:0 0 10px">Talk it out on the call: describe the character without saying the name, and try to spot who’s bluffing.</p><div class="tag">Ready to vote: ${rdy} / ${need} needed</div></div><button id="rv" class="${isR?"":"alt"}">${isR?"✅ Ready (tap to undo)":"I’m ready to vote"}</button>`;
       }else if(ph==="i-vote"){
         const mine=players.find(p=>p.id===me.id),mv=mine&&mine.vr===room.ir?mine.vote:"";
-        h+=`<div class="card"><div class="bar"><h2 style="margin:0">Who’s the imposter?</h2><b id="vt">${Math.max(0,Math.ceil((room.ve-Date.now())/1000))}s</b></div><p class="tag">Votes are shown to everyone when the timer ends.</p>${players.filter(p=>p.id!==me.id).map(p=>`<button class="${mv===p.id?"":"alt"}" data-vt="${p.id}">${esc(p.name)}</button>`).join("")}</div>`;
+        h+=`<div class="card"><div class="bar"><h2 style="margin:0">Who’s the imposter?</h2><b id="vt">${Math.max(0,Math.ceil((room.ve-Date.now())/1000))}s</b></div><p class="tag">Votes are shown to everyone when the timer ends.</p>${players.filter(p=>p.id!==me.id).map(p=>`<button class="${mv===p.id?"":"alt"}" data-vt="${p.id}">${pc(p)}</button>`).join("")}</div>`;
       }else if(ph==="i-guess"){
         h+=amI?`<div class="card"><h2>You got caught!</h2><p class="sub">Guess the character to still win:</p>${(room.gl||[]).map(i=>`<button class="alt" data-g="${i}">${esc(CHARS[i].split("|")[0])}</button>`).join("")}</div>`:`<div class="card"><h2>Imposter caught!</h2><p class="sub">${nm(room.imp)} gets one guess at the character…</p></div>`;
         h+=vc;
@@ -175,8 +195,8 @@ function renderRoom(){
       }
     }
   }else{
-    h+=`<div class="card"><h2>Players (${players.length})</h2>${players.map(p=>`<span class="chip"><span class="av">${esc(Array.from(p.name)[0]||"?")}</span>${esc(p.name)}</span>`).join("")}</div>`;
-    h+=host?`<h2 style="margin:6px 2px 10px">Pick a game</h2>${GAMES.map(g=>{const L=LIM[g[0]],ok=players.length>=L[0]&&players.length<=L[1];return `<button class="gm" ${ok?"":"disabled"} ${GQ.includes(g[0])?`data-qm="${g[0]}"`:`id="${g[0]}"`}><b>${g[1]} ${g[2]}</b><span>${g[3]}</span><span class="pl">👥 ${L[0]}–${L[1]} players${ok?"":" · you have "+players.length}</span></button>`}).join("")}`:`<div class="card"><p class="sub" style="margin:0">Waiting for the host to pick a game…</p></div>`;
+    h+=`<div class="card"><h2>Players (${players.length})</h2>${players.map(p=>`<span class="chip"><span class="av" style="background:${pcol(p)}">${esc(Array.from(p.name)[0]||"?")}</span>${pc(p)}${p.id===room.host?" 👑":""}</span>`).join("")}</div>`;
+    h+=`<h2 style="margin:6px 2px 4px">${host?"Pick a game":"Games"}</h2>${host?"":`<p class="sub" style="margin:0 2px 10px">👑 Only the host can pick a game. Waiting for them…</p>`}${GAMES.map(g=>{const L=LIM[g[0]],fits=players.length>=L[0]&&players.length<=L[1];return `<button class="gm" ${host&&fits?"":"disabled"} ${GQ.includes(g[0])?`data-qm="${g[0]}"`:`id="${g[0]}"`}><b>${g[1]} ${g[2]}${GAR[g[0]]?` · <i class="ari" dir="rtl" lang="ar">${GAR[g[0]][0]}</i>`:""}</b><span>${g[3]}</span>${GAR[g[0]]?`<span dir="rtl" lang="ar" style="direction:rtl">${GAR[g[0]][1]}</span>`:""}<span class="pl">👥 ${L[0]}–${L[1]} players${fits?"":" · you have "+players.length}</span></button>`}).join("")}`;
   }
   app.innerHTML=h;
   const ref=refR(),mp=refP();
@@ -203,7 +223,7 @@ function renderRoom(){
 function maskW(w){return [...w].map(c=>/[A-Za-z0-9]/.test(c)?"_":c===" "?"\u00a0":c).join(" ")}
 function sbHtml(){
   const list=[...players].sort((a,b)=>(b.pts||0)-(a.pts||0));
-  return `<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${p.id===room.dr&&room.phase!=="d-done"?"✏️ ":p.gs===room.ds&&room.phase!=="d-pick"?"✅ ":""}${esc(p.name)}${p.id===me.id?" (you)":""}</span><b>${p.pts||0}</b></div>`).join("");
+  return `<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${p.id===room.dr&&room.phase!=="d-done"?"✏️ ":p.gs===room.ds&&room.phase!=="d-pick"?"✅ ":""}${pc(p)}${p.id===me.id?" (you)":""}</span><b>${p.pts||0}</b></div>`).join("");
 }
 function renderDraw(){
   const key=room.phase+room.ds;
@@ -304,7 +324,7 @@ function updateDraw(){
   if($("mask"))$("mask").textContent=(isD||ph==="d-reveal")?room.wd:maskW(room.wd);
   if($("tm"))$("tm").textContent=ph==="d-draw"?Math.max(0,Math.ceil((room.end-Date.now())/1000))+"s":"Time’s up!";
   const mine=players.find(p=>p.id===me.id);
-  if($("gwho"))$("gwho").innerHTML=players.filter(p=>p.id!==me.id).map(p=>`<button class="${p.gs===room.ds?"":"alt"}" data-gv="${p.id}" ${p.gs===room.ds?"disabled":""}>${p.gs===room.ds?"✅ ":""}${esc(p.name)}</button>`).join("");
+  if($("gwho"))$("gwho").innerHTML=players.filter(p=>p.id!==me.id).map(p=>`<button class="${p.gs===room.ds?"":"alt"}" data-gv="${p.id}" ${p.gs===room.ds?"disabled":""}>${p.gs===room.ds?"✅ ":""}${pc(p)}</button>`).join("");
   if($("chat")){
     const g=guesses.filter(x=>x.ds===room.ds).sort((a,b)=>a.t-b.t).slice(-30);
     $("chat").innerHTML=g.length?g.map(x=>x.ok?`<div><b>${esc(x.name)}</b> guessed the word! ✅</div>`:`<div><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join(""):`<span class="tag">Guesses show up here</span>`;
@@ -367,13 +387,13 @@ async function answerB(i){
 function updateBlur(){
   const ph=room.phase;
   const list=[...players].sort((a,b)=>(b.pts||0)-(a.pts||0));
-  if($("sb"))$("sb").innerHTML=`<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${ph==="b-q"&&p.bq===room.bq?"✅ ":""}${esc(p.name)}${p.id===me.id?" (you)":""}</span><b>${p.pts||0}</b></div>`).join("");
+  if($("sb"))$("sb").innerHTML=`<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${ph==="b-q"&&p.bq===room.bq?"✅ ":""}${pc(p)}${p.id===me.id?" (you)":""}</span><b>${p.pts||0}</b></div>`).join("");
   const mine=players.find(p=>p.id===me.id),picked=mine&&mine.bq===room.bq;
   document.querySelectorAll("[data-a]").forEach(b=>{b.className=(picked&&+b.dataset.a===mine.ba)?"":"alt"});
   if(ph==="b-rev"){
     const c=IMGS[room.ord[room.bi]];
-    $("ans").textContent=c.n;$("ser").textContent=c.s;
-    $("res").innerHTML=players.map(p=>{const a=p.bq===room.bq?p.ba:-1;return `<div class="row"><span>${esc(p.name)}</span><span>${a<0?"no answer":esc(IMGS[a].n)+(a===room.ord[room.bi]?" ✅":" ❌")}</span></div>`}).join("");
+    $("ans").textContent=c.n;$("ser").innerHTML=tl(c.s);
+    $("res").innerHTML=players.map(p=>{const a=p.bq===room.bq?p.ba:-1;return `<div class="row"><span>${pc(p)}</span><span>${a<0?"no answer":esc(IMGS[a].n)+(a===room.ord[room.bi]?" ✅":" ❌")}</span></div>`}).join("");
   }
   blurStyle();
 }
@@ -395,11 +415,11 @@ setInterval(()=>{
 let gAuto=-1,gKey="",gTab="",gMode="flip",gSel=-1,flips={};
 const gMe=()=>players.find(p=>p.id===me.id)||{};
 const gOpps=()=>players.filter(p=>p.id!==me.id);
-function gGrid(){return `<div class="gg" id="gg">${IMGS.map((c,i)=>`<div class="gc" data-i="${i}"><img src="${c.t}" alt=""><span>${esc(c.n)}<small>${esc(c.s)}</small></span></div>`).join("")}</div>`}
+function gGrid(){const L=room.gwc||IMGS.map((_,i)=>i);return `<div class="gg" id="gg">${L.map(i=>{const c=IMGS[i];return `<div class="gc" data-i="${i}"><img src="${c.t}" alt=""><span>${esc(c.n)}<small>${tl(c.s)}</small></span></div>`}).join("")}</div>`}
 async function startGuess(){
   await Promise.all(players.map(p=>db.doc("rooms/"+code+"/players/"+p.id).update({sec:-1,found:[],dn:0})));
   flips={};gTab="";gMode="flip";
-  refR().update({game:"gw",phase:"g-pick",gq:(room.gq||0)+1});
+  refR().update({game:"gw",phase:"g-pick",gq:(room.gq||0)+1,gwc:shuf(IMGS.map((_,i)=>i)).slice(0,40)});
 }
 function renderGuess(){const k=room.phase+room.gq;if(k!==gKey){gKey=k;gSel=-1;buildGuess()}updateGuess()}
 function buildGuess(){
@@ -449,7 +469,7 @@ function drawBoard(){
   const bd=$("bd");if(!bd)return;
   const opp=players.find(p=>p.id===gTab);
   if(!opp){bd.innerHTML="";return}
-  if((gMe().found||[]).includes(gTab)){bd.innerHTML=`<div class="card"><h2>✅ You found ${esc(opp.name)}’s character!</h2><div class="char">${esc(IMGS[opp.sec].n)}</div><div class="series">${esc(IMGS[opp.sec].s)}</div></div>`;return}
+  if((gMe().found||[]).includes(gTab)){bd.innerHTML=`<div class="card"><h2>✅ You found ${esc(opp.name)}’s character!</h2><div class="char">${esc(IMGS[opp.sec].n)}</div><div class="series">${tl(IMGS[opp.sec].s)}</div></div>`;return}
   bd.innerHTML=gGrid();
   const s=flips[gTab];
   if(s)s.forEach(i=>{const c=bd.querySelector(`.gc[data-i="${i}"]`);if(c)c.classList.add("off")});
@@ -459,23 +479,23 @@ function updateGuess(){
   if(ph==="g-pick"){
     const lk=$("lk");if(lk){lk.disabled=m.sec>=0||gSel<0;lk.textContent=m.sec>=0?"Locked in ✅":"Lock in"}
     if(m.sec>=0)document.querySelectorAll(".gc").forEach(c=>c.classList.toggle("sel",+c.dataset.i===m.sec));
-    $("st").innerHTML=players.map(p=>`<div class="row"><span>${esc(p.name)}</span><span>${p.sec>=0?"✅ locked":"⏳ picking"}</span></div>`).join("");
+    $("st").innerHTML=players.map(p=>`<div class="row"><span>${pc(p)}</span><span>${p.sec>=0?"✅ locked":"⏳ picking"}</span></div>`).join("");
     if(room.host===me.id&&players.length>=1&&players.every(p=>p.sec>=0)&&gAuto!==room.gq){gAuto=room.gq;refR().update({phase:"g-play"})}
     return;
   }
   const n=players.length-1;
   const list=[...players].sort((a,b)=>(b.found||[]).length-(a.found||[]).length||((a.dn||9e15)-(b.dn||9e15)));
   const fin=players.filter(p=>p.dn).sort((a,b)=>a.dn-b.dn)[0];
-  let hd=(fin?`<p>🏆 <b>${esc(fin.name)}</b> found everyone first!</p>`:"")+list.map(p=>`<div class="row"><span>${esc(p.name)}${p.id===me.id?" (you)":""}${p.dn?" 🏁":""}</span><b>${(p.found||[]).length}/${n}</b></div>`).join("");
+  let hd=(fin?`<p>🏆 <b>${esc(fin.name)}</b> found everyone first!</p>`:"")+list.map(p=>`<div class="row"><span>${pc(p)}${p.id===me.id?" (you)":""}${p.dn?" 🏁":""}</span><b>${(p.found||[]).length}/${n}</b></div>`).join("");
   if(ph==="g-done"){
-    $("gh").innerHTML=hd+`<h2 style="margin-top:14px">Secret characters</h2>`+players.map(p=>`<div class="row"><span>${esc(p.name)}</span><b>${p.sec>=0?esc(IMGS[p.sec].n):"?"}</b></div>`).join("");
+    $("gh").innerHTML=hd+`<h2 style="margin-top:14px">Secret characters</h2>`+players.map(p=>`<div class="row"><span>${pc(p)}</span><b>${p.sec>=0?esc(IMGS[p.sec].n):"?"}</b></div>`).join("");
     return;
   }
-  const by=players.filter(p=>(p.found||[]).includes(me.id)).map(p=>esc(p.name));
+  const by=players.filter(p=>(p.found||[]).includes(me.id)).map(p=>pc(p));
   $("gh").innerHTML=hd+(by.length?`<p class="tag">👀 Found yours: ${by.join(", ")}</p>`:"");
   const opps=gOpps();
   if(!opps.find(p=>p.id===gTab)){gTab=opps[0]?opps[0].id:"";drawBoard()}
-  $("tabs").innerHTML=opps.map(p=>`<button data-t="${p.id}" class="${p.id===gTab?"":"alt"}">${(m.found||[]).includes(p.id)?"✅ ":""}${esc(p.name)}</button>`).join("");
+  $("tabs").innerHTML=opps.map(p=>`<button data-t="${p.id}" class="${p.id===gTab?"":"alt"}">${(m.found||[]).includes(p.id)?"✅ ":""}${pc(p)}</button>`).join("");
   $("mf").className=gMode==="flip"?"":"alt";$("mg").className=gMode==="guess"?"":"alt";
 }
 
@@ -543,13 +563,13 @@ function renderQuiz(){const k=room.phase+room.qk;if(k!==qKey){qKey=k;buildQuiz()
 function buildQuiz(){
   const ph=room.phase,host=room.host===me.id,m=room.qm;
   app.className="";bid=25;
-  let h=`<div class="tag">Room ${esc(code)} · ${QM[m].n}</div><p class="sub">${(GAMES.find(g=>g[0]===m)||[])[3]||""}</p>`;
+  let h=`<div class="tag">Room ${esc(code)} · ${QM[m].n}</div><p class="sub">${(GAMES.find(g=>g[0]===m)||[])[3]||""}${GAR[m]?ar(GAR[m][1]):""}</p>`;
   if(ph==="q-done")h+=`<div class="card"><h2>Game over! 🎉</h2></div>`+(host?`<button id="lb">Back to lobby</button>`:"");
   else{
     h+=`<div class="card"><div class="bar"><span class="tag">Question ${room.qi+1} of ${room.qo.length}</span><b id="tm"></b></div><div id="pr">${qImg(m)}</div>`;
     if(ph==="q-q"){
       if(m==="tag")h+=`<div class="tools">${[10,25,50].map(v=>`<button class="sz ${v===25?"":"alt"}" data-bid="${v}">Bid ${v}</button>`).join("")}</div>`;
-      h+=`<div style="margin-top:12px">${room.qc.map((c,j)=>`<button class="alt" data-q="${j}">${esc(c)}</button>`).join("")}</div></div>`;
+      h+=`<div style="margin-top:12px">${room.qc.map((c,j)=>`<button class="alt" data-q="${j}">${qd(m,c)}</button>`).join("")}</div></div>`;
     }else h+=`<div class="char" id="ans"></div></div><div class="card" id="res"></div>`+(host?`<div class="two"><button id="nx">${room.qi+1>=room.qo.length?"Final scores":"Next question"}</button><button class="alt" data-lobby="1">Back to lobby</button></div>`:"");
   }
   h+=`<div class="card" id="sb"></div>`;
@@ -574,12 +594,12 @@ async function answerQ(j){
 function updateQuiz(){
   const ph=room.phase,m=room.qm;
   const list=[...players].sort((a,b)=>(b.pts||0)-(a.pts||0));
-  if($("sb"))$("sb").innerHTML=`<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${ph==="q-q"&&p.zq===room.qk?"✅ ":""}${esc(p.name)}${p.id===me.id?" (you)":""}</span><b>${p.pts||0}</b></div>`).join("");
+  if($("sb"))$("sb").innerHTML=`<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${ph==="q-q"&&p.zq===room.qk?"✅ ":""}${pc(p)}${p.id===me.id?" (you)":""}</span><b>${p.pts||0}</b></div>`).join("");
   if(ph==="q-done")return;
   const i=room.qo[room.qi],el=ph==="q-q"?Date.now()-room.qt:1e9;
   let p="";
   if(m==="emoji")p=`<div class="char" style="font-size:56px">${TT[i][1]}</div>`;
-  else if(m==="sum")p=`<p style="font-size:18px;line-height:1.45">${esc(TT[i][2])}</p>`;
+  else if(m==="sum")p=`<p style="font-size:18px;line-height:1.45">${esc(TT[i][2])}${ar(SAR[nk(TT[i][0])])}</p>`;
   else if(m==="fact")p=`<p style="font-size:20px;line-height:1.4;text-align:center">${esc(FC[i][1])}</p>`;
   else if(m==="tag"){const r=Math.min(5,1+Math.floor(el/5000));p=`<p class="tag">Tags revealed: ${r} / 5. Lock in early for a bigger payout. A wrong guess loses your bid.</p>`+TT[i][3].slice(0,r).map(t=>`<span class="tg">${esc(t)}</span>`).join("")}
   if($("pr")&&m!=="eyes"&&m!=="zoom")$("pr").innerHTML=p;
@@ -588,8 +608,8 @@ function updateQuiz(){
   const mine=players.find(x=>x.id===me.id),pk=mine&&mine.zq===room.qk;
   document.querySelectorAll("[data-q]").forEach(b=>{b.className=(pk&&+b.dataset.q===mine.za)?"":"alt"});
   if(ph==="q-rev"){
-    $("ans").textContent=room.qc[room.qa];
-    $("res").innerHTML=players.map(x=>{const a=x.zq===room.qk?x.za:-1;return `<div class="row"><span>${esc(x.name)}</span><span>${a<0?"no answer":esc(room.qc[a])+(a===room.qa?" ✅":" ❌")+(m==="tag"&&x.zb?" (bid "+x.zb+")":"")}</span></div>`}).join("");
+    $("ans").innerHTML=qd(m,room.qc[room.qa]);
+    $("res").innerHTML=players.map(x=>{const a=x.zq===room.qk?x.za:-1;return `<div class="row"><span>${pc(x)}</span><span>${a<0?"no answer":qd(m,room.qc[a])+(a===room.qa?" ✅":" ❌")+(m==="tag"&&x.zb?" (bid "+x.zb+")":"")}</span></div>`}).join("");
   }
 }
 setInterval(()=>{
@@ -614,7 +634,7 @@ function buildSecret(){
   let h=`<div class="tag">Room ${esc(code)}</div>`;
   if(room.phase==="s-done")h+=`<div class="card"><h2>Game over! 🎉</h2></div>`+(host?`<button id="lb">Back to lobby</button>`:"");
   else{
-    const opts=[...COVERS.keys()].sort((a,b)=>COVERS[a].n.localeCompare(COVERS[b].n)).map(i=>`<option value="${i}">${esc(COVERS[i].n)}</option>`).join("");
+    const opts=[...COVERS.keys()].sort((a,b)=>COVERS[a].n.localeCompare(COVERS[b].n)).map(i=>`<option value="${i}">${esc(tp(COVERS[i].n))}</option>`).join("");
     h+=`<div class="card"><h2 id="mt">Which manhwa are you?</h2><p class="sub">Everyone can see your manhwa cover except you. Ask the others on the call, then guess. Wrong guesses are free.</p><select id="gsel">${opts}</select><button id="gbtn">Guess</button><div id="gm" class="sub"></div></div><div class="gg" id="oth"></div>`+(host?`<button class="alt" id="end" style="margin-top:12px">End game</button>`:"");
   }
   h+=`<div class="card" id="sb" style="margin-top:12px"></div>`;
@@ -630,12 +650,12 @@ function buildSecret(){
 function updateSecret(){
   const ph=room.phase;
   const list=[...players].sort((a,b)=>(b.pts||0)-(a.pts||0));
-  $("sb").innerHTML=`<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${p.sf?"✅ ":""}${esc(p.name)}${p.id===me.id?" (you)":""}</span><b>${ph==="s-done"&&p.sc>=0?esc(COVERS[p.sc].n):(p.pts||0)}</b></div>`).join("");
+  $("sb").innerHTML=`<h2>Scores</h2>`+list.map(p=>`<div class="row"><span>${p.sf?"✅ ":""}${pc(p)}${p.id===me.id?" (you)":""}</span><b>${ph==="s-done"&&p.sc>=0?tl(COVERS[p.sc].n):(p.pts||0)}</b></div>`).join("");
   if(ph==="s-done")return;
   const m=players.find(p=>p.id===me.id)||{};
-  if(m.sc>=0)$("mt").textContent=m.sf?"✅ You are "+COVERS[m.sc].n+"!":"Which manhwa are you?";
+  if(m.sc>=0)$("mt").textContent=m.sf?"✅ You are "+tp(COVERS[m.sc].n)+"!":"Which manhwa are you?";
   $("gsel").style.display=$("gbtn").style.display=m.sf?"none":"block";
-  $("oth").innerHTML=players.filter(p=>p.id!==me.id&&p.sc>=0).map(p=>`<div class="gc"><img src="${COVERS[p.sc].d}" alt=""><span>${esc(p.name)}${p.sf?" ✅":""}<small>${esc(COVERS[p.sc].n)}</small></span></div>`).join("");
+  $("oth").innerHTML=players.filter(p=>p.id!==me.id&&p.sc>=0).map(p=>`<div class="gc"><img src="${COVERS[p.sc].d}" alt=""><span>${pc(p)}${p.sf?" ✅":""}<small>${tl(COVERS[p.sc].n)}</small></span></div>`).join("");
   if(room.host===me.id&&sEnd!==room.sk&&players.every(p=>p.sf)){sEnd=room.sk;refR().update({phase:"s-done"})}
 }
 /* ---------- Who's Lying ---------- */
@@ -655,8 +675,8 @@ function buildLiar(){
   const ph=room.phase,imp=room.wi===me.id;
   app.className="";
   let h=`<div class="tag">Room ${esc(code)} · Round ${room.wn} of ${room.wt}</div>`;
-  if(ph==="w-ans")h+=`<div class="card"><div class="tag">Your question</div><div class="char" style="font-size:22px">${esc(LQ[room.wq][imp?1:0])}</div><input id="wi" maxlength="40" placeholder="Your answer…" autocomplete="off"><button id="ws">Submit answer</button><div class="tag" id="wst"></div></div>`;
-  else if(ph==="w-show")h+=`<div class="card"><div class="tag">The real question was</div><div class="char" style="font-size:22px">${esc(LQ[room.wq][0])}</div><div id="wl"></div></div><div id="wd"></div>`;
+  if(ph==="w-ans")h+=`<div class="card"><div class="tag">Your question</div><div class="char" style="font-size:22px">${lq(room.wq,imp?1:0)}</div><input id="wi" maxlength="40" placeholder="Your answer…" autocomplete="off"><button id="ws">Submit answer</button><div class="tag" id="wst"></div></div>`;
+  else if(ph==="w-show")h+=`<div class="card"><div class="tag">The real question was</div><div class="char" style="font-size:22px">${lq(room.wq,0)}</div><div id="wl"></div></div><div id="wd"></div>`;
   else if(ph==="w-vote")h+=`<div class="card"><div class="bar"><h2 style="margin:0">Who got a different question?</h2><b id="vt"></b></div><div id="wl"></div><div id="wd"></div></div>`;
   else h+=`<div id="wd"></div>`;
   h+=`<div class="card" id="sb"></div>`;
@@ -672,9 +692,9 @@ function buildLiar(){
 }
 function updateLiar(){
   const ph=room.phase,k=room.wk,m=players.find(p=>p.id===me.id)||{},host=room.host===me.id;
-  const ans=players.map(p=>`<div class="row"><span>${esc(p.name)}</span><b>${p.wak===k?esc(p.wa):"—"}</b></div>`).join("");
+  const ans=players.map(p=>`<div class="row"><span>${pc(p)}</span><b>${p.wak===k?esc(p.wa):"—"}</b></div>`).join("");
   const sc=impScores(room.wh);
-  $("sb").innerHTML="<h2>Scores</h2>"+[...players].sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0)).map(p=>`<div class="row"><span>${esc(p.name)}${p.id===me.id?" (you)":""}</span><b>${sc[p.id]||0}</b></div>`).join("");
+  $("sb").innerHTML="<h2>Scores</h2>"+[...players].sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0)).map(p=>`<div class="row"><span>${pc(p)}${p.id===me.id?" (you)":""}</span><b>${sc[p.id]||0}</b></div>`).join("");
   if(ph==="w-ans")$("wst").textContent=players.filter(p=>p.wak===k).length+" of "+players.length+" answered"+(m.wak===k?" · yours is in ✅":"");
   if($("wl"))$("wl").innerHTML=ans;
   if(ph==="w-show"){
@@ -683,11 +703,11 @@ function updateLiar(){
   }
   if(ph==="w-vote"){
     $("vt").textContent=Math.max(0,Math.ceil((room.ve-Date.now())/1000))+"s";
-    $("wd").innerHTML=players.filter(p=>p.id!==me.id).map(p=>`<button data-w="${p.id}" class="${m.wvk===k&&m.wv===p.id?"":"alt"}">${esc(p.name)}</button>`).join("");
+    $("wd").innerHTML=players.filter(p=>p.id!==me.id).map(p=>`<button data-w="${p.id}" class="${m.wvk===k&&m.wv===p.id?"":"alt"}">${pc(p)}</button>`).join("");
   }
   if(ph==="w-res"){
     const e=room.wh[room.wh.length-1]||{},q=LQ[room.wq];
-    $("wd").innerHTML=`<div class="card"><h2>${e.win?"The liar wins! 🤥":"The liar was caught! 🎉"}</h2><p>The liar was <b>${nm(room.wi)}</b>.</p><p class="tag">Everyone else got: ${esc(q[0])}<br>The liar got: ${esc(q[1])}</p></div><div class="card"><h2>Answers</h2>${ans}</div><div class="card"><h2>Who voted for who</h2>${players.map(p=>`<div class="row"><span>${esc(p.name)}</span><b>${p.wvk===k&&p.wv?"➜ "+nm(p.wv):"no vote"}</b></div>`).join("")}</div>`+(host?`<div class="two"><button data-w="nx">${room.wn>=room.wt?"Final scores":"Next round"}</button><button class="alt" data-lobby="1">Back to lobby</button></div>`:"");
+    $("wd").innerHTML=`<div class="card"><h2>${e.win?"The liar wins! 🤥":"The liar was caught! 🎉"}</h2><p>The liar was <b>${nm(room.wi)}</b>.</p><p class="tag">Everyone else got: ${lq(room.wq,0)}<br>The liar got: ${lq(room.wq,1)}</p></div><div class="card"><h2>Answers</h2>${ans}</div><div class="card"><h2>Who voted for who</h2>${players.map(p=>`<div class="row"><span>${pc(p)}</span><b>${p.wvk===k&&p.wv?"➜ "+nm(p.wv):"no vote"}</b></div>`).join("")}</div>`+(host?`<div class="two"><button data-w="nx">${room.wn>=room.wt?"Final scores":"Next round"}</button><button class="alt" data-lobby="1">Back to lobby</button></div>`:"");
   }
   if(ph==="w-done")$("wd").innerHTML=`<div class="card"><h2>Game over! 🎉</h2></div>`+(host?`<button data-w="lb">Back to lobby</button>`:"");
 }
